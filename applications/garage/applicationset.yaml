@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: garage
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - name: garage
+            repo: https://garagehq.deuxfleurs.fr/_helm
+            version: 0.10.7
+          - name: garage-ui
+            repo: ghcr.io/noooste/charts
+            version: 0.15.0
+  template:
+    metadata:
+      name: "{{.name}}"
+    spec:
+      project: default
+      sources:
+        - repoURL: "{{.repo}}"
+          chart: "{{.name}}"
+          targetRevision: "{{.version}}"
+          helm:
+            releaseName: "{{.name}}"
+            valueFiles:
+              - $values/applications/garage/configuration/{{.name}}-values.yaml
+        - repoURL: https://github.com/nyyakko/onodera-homelab.git
+          targetRevision: master
+          ref: values
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: garage
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
