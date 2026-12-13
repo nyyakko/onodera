@@ -1,10 +1,13 @@
-# Onodera homelab
+# Onodera
+
+> [!WARNING]
+> Before proceeding, take in consideration the fact that one of the most
+> important requirements for this repo to work is that you have to be **me**.
+> Otherwise expect things to break.
 
 Here lives the configuration for my homelab.
 
 ## Preparing the environment
-
-Much of this is specific to my own environment, but one can easily adapt everything shown here to their own deployment.
 
 ### Required programs
 
@@ -77,7 +80,7 @@ Then apply the config for both services (Apache and dnsmasq) and you should be a
 
 ### Preparing the Terraform backend
 
-To be able to reach the Garage blob storage, you have first to set-up the environment variables. At the root, type the following:
+The Terraform state is stored inside Garage, which is running inside the homelab. You have to prepare your terminal environment to be able to reach it.
 
 ```bash
 source env.sh
