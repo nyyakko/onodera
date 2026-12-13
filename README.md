@@ -5,7 +5,7 @@
 > important requirements for this repo to work is that you have to be **me**.
 > Otherwise expect things to break.
 
-Here lives the configuration for my homelab.
+Here lives the configuration for my homelab. See [GOALS](./GOALS.md) for the stuff I want to accomplish with this homelab.
 
 ## Preparing the environment
 
