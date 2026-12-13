@@ -1,0 +1,50 @@
+config:
+  server:
+    host: "::"
+    port: 8080
+    environment: "production"
+    domain: "garage-ui.onodera.local"
+    root_url: "http://garage-ui.onodera.local"
+
+  garage:
+    endpoint: "http://garage.onodera.local" # S3 API
+    region: "garage"
+    admin_endpoint: "http://garage-admin.garage:3903" # Admin API
+    # Read the admin token from an existing secret (recommended)
+    existingSecret:
+      name: "admin-token"
+      key: "token"
+
+  auth:
+    admin:
+      enabled: false
+
+    oidc:
+      enabled: true
+      provider_name: "Authentik"
+      client_id: "garage-ui"
+      cookie_secure: false
+      existingSecret:
+        name: "oauth-secrets"
+        key: "OAUTH_CLIENT_SECRET"
+      issuer_url: "http://authentik.onodera.local/application/o/garage-ui/"
+      admin_role: "onodera-garage-admins"
+      role_attribute_path: groups
+      scopes:
+        - openid
+        - email
+        - profile
+        - groups
+
+  logging:
+    level: "debug"
+
+ingress:
+  enabled: true
+  className: "nginx"
+  hosts:
+    - host: garage-ui.onodera.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []

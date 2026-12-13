@@ -18,3 +18,9 @@ applications:
     base: http://uchiyomi.onodera.local
     allowed_redirect_paths:
       - /auth/oidc/callback
+  - name: Garage-UI
+    slug: garage-ui
+    namespace: garage
+    base: http://garage-ui.onodera.local
+    allowed_redirect_paths:
+      - /auth/oidc/callback

@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: garage-ui
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: oci://ghcr.io/noooste/charts/garage-ui
+      chart: garage-ui
+      targetRevision: "0.15.0"
+      helm:
+        releaseName: garage-ui
+        valueFiles:
+          - $values/applications/garage-ui/configuration/values.yaml
+    - repoURL: https://github.com/nyyakko/onodera-homelab.git
+      targetRevision: master
+      ref: values
+      path: applications/garage-ui/configuration
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: garage
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
