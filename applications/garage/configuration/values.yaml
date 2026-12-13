@@ -1,0 +1,50 @@
+garage:
+  replicationFactor: "1"
+
+  singleNode: true
+
+  s3:
+    api:
+      bindAddr: "[::]:3900"
+      region: "garage"
+      rootDomain: ".garage.onodera.local"
+  admin:
+    apiBindAddr: "[::]:3903"
+
+persistence:
+  enabled: true
+  meta:
+    size: 512Mi
+    # used only for daemon sets
+    hostPath: /var/lib/garage/meta
+  data:
+    size: 8Gi
+    # used only for daemon sets
+    hostPath: /var/lib/garage/data
+
+service:
+  type: ClusterIP
+  admin:
+    # -- Expose admin API internally as a Kubernetes service.
+    # NOTE: the admin API is excluded by default as it is not consistent across nodes
+    enabled: true
+
+ingress:
+  s3:
+    api:
+      enabled: true
+      className: "nginx"
+      annotations: {}
+      labels: {}
+      hosts:
+        # -- garage S3 API endpoint, to be used with awscli for example
+        - host: "garage.onodera.local"
+          paths:
+            - path: /
+              pathType: Prefix
+        # -- garage S3 API endpoint, DNS style bucket access
+        - host: "*.garage.onodera.local"
+          paths:
+            - path: /
+              pathType: Prefix
+      tls: []
