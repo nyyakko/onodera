@@ -1,4 +1,4 @@
 creation_rules:
   - path_regex: ^(applications|infrastructure|\.github)/.*-secrets\.(\w+\.)?[^./]+$
-    encrypted_regex: "^(data|stringData|clientId|clientSecret|secret_key|password|consumer_key|consumer_secret)$"
+    encrypted_regex: "^(data|stringData|clientId|clientSecret|secret_key|password|consumer_key|consumer_secret|AWS_SECRET_ACCESS_KEY)$"
     age: age1k2ws7wfd6f66z4hf3xxn9xqkzjsaqde08jqcud9a89j72fvc53ssk9uelt

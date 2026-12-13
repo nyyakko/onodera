@@ -74,3 +74,11 @@ And finally, you shold append the following to your `/etc/hosts` file:
 ```
 
 Then apply the config for both services (Apache and dnsmasq) and you should be able to access the homelab from the relay.
+
+### Preparing the Terraform backend
+
+To be able to reach the Garage blob storage, you have first to set-up the environment variables. At the root, type the following:
+
+```bash
+source env.sh
+```
