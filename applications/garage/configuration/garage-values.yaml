@@ -7,7 +7,7 @@ garage:
     api:
       bindAddr: "[::]:3900"
       region: "garage"
-      rootDomain: ".garage.onodera.local"
+      rootDomain: ".garage.onodera.lab"
   admin:
     apiBindAddr: "[::]:3903"
 
@@ -38,12 +38,12 @@ ingress:
       labels: {}
       hosts:
         # -- garage S3 API endpoint, to be used with awscli for example
-        - host: "garage.onodera.local"
+        - host: "garage.onodera.lab"
           paths:
             - path: /
               pathType: Prefix
         # -- garage S3 API endpoint, DNS style bucket access
-        - host: "*.garage.onodera.local"
+        - host: "*.garage.onodera.lab"
           paths:
             - path: /
               pathType: Prefix

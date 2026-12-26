@@ -3,11 +3,11 @@ config:
     host: "::"
     port: 8080
     environment: "production"
-    domain: "garage-ui.onodera.local"
-    root_url: "http://garage-ui.onodera.local"
+    domain: "garage-ui.onodera.lab"
+    root_url: "http://garage-ui.onodera.lab"
 
   garage:
-    endpoint: "http://garage.onodera.local" # S3 API
+    endpoint: "http://garage.onodera.lab" # S3 API
     region: "garage"
     admin_endpoint: "http://garage-admin.garage:3903" # Admin API
     # Read the admin token from an existing secret (recommended)
@@ -27,7 +27,7 @@ config:
       existingSecret:
         name: "oauth-secrets"
         key: "OAUTH_CLIENT_SECRET"
-      issuer_url: "http://authentik.onodera.local/application/o/garage-ui/"
+      issuer_url: "http://authentik.onodera.lab/application/o/garage-ui/"
       admin_role: "onodera-garage-admins"
       role_attribute_path: groups
       scopes:
@@ -43,7 +43,7 @@ ingress:
   enabled: true
   className: "nginx"
   hosts:
-    - host: garage-ui.onodera.local
+    - host: garage-ui.onodera.lab
       paths:
         - path: /
           pathType: Prefix

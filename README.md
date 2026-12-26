@@ -46,8 +46,8 @@ In case you want to relay connections to your main machine (the one that hosts t
 
 ```conf
 <VirtualHost <TS_RELAY_IP>:80>
-    ServeName onodera.local
-    ServerAlias *.onodera.local
+    ServeName onodera.lab
+    ServerAlias *.onodera.lab
 
     ProxyPreserveHost On
     ProxyPass        / http://<TARGET_IP>/ upgrade=websocket
@@ -66,14 +66,14 @@ listen-address=<TS_RELAY_IP>
 bind-dynamic
 no-resolv
 no-hosts
-local=/onodera.local/
-address=/onodera.local/<TS_RELAY_IP>
+local=/onodera.lab/
+address=/onodera.lab/<TS_RELAY_IP>
 ```
 
 And finally, you shold append the following to your `/etc/hosts` file:
 
 ```conf
-<TARGET_IP> argocd.onodera.local authentik.onodera.local immich.onodera.local
+<TARGET_IP> argocd.onodera.lab authentik.onodera.lab immich.onodera.lab
 ```
 
 Then apply the config for both services (Apache and dnsmasq) and you should be able to access the homelab from the relay.

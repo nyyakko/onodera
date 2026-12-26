@@ -10,7 +10,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: immich.onodera.local
+    - host: immich.onodera.lab
       http:
         paths:
           - path: /

@@ -2,25 +2,25 @@ applications:
   - name: ArgoCD
     slug: argocd
     namespace: argocd
-    base: http://argocd.onodera.local
+    base: http://argocd.onodera.lab
     allowed_redirect_paths:
       - /api/dex/callback
   - name: Immich
     slug: immich
     namespace: immich
-    base: http://immich.onodera.local
+    base: http://immich.onodera.lab
     allowed_redirect_paths:
       - /auth/login
       - /user-settings
   - name: Uchiyomi
     slug: uchiyomi
     namespace: uchiyomi
-    base: http://uchiyomi.onodera.local
+    base: http://uchiyomi.onodera.lab
     allowed_redirect_paths:
       - /auth/oidc/callback
   - name: Garage-UI
     slug: garage-ui
     namespace: garage
-    base: http://garage-ui.onodera.local
+    base: http://garage-ui.onodera.lab
     allowed_redirect_paths:
       - /auth/oidc/callback

@@ -1,4 +1,4 @@
-endpoints = { s3 = "http://garage.onodera.local" }
+endpoints = { s3 = "http://garage.onodera.lab" }
 
 bucket = "tfstate"
 region = "garage"

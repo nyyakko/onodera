@@ -13,7 +13,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: uchiyomi.onodera.local
+    - host: uchiyomi.onodera.lab
       http:
         paths:
           - path: /

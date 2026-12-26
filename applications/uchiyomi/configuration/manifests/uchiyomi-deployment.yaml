@@ -118,7 +118,7 @@ spec:
             timeoutSeconds: 10
           volumeMounts:
             - name: suwayomi-data
-              mountPath: /home/suwayomi/.local/share/Tachidesk
+              mountPath: /home/suwayomi/.lab/share/Tachidesk
       volumes:
         - name: suwayomi-data
           persistentVolumeClaim:
@@ -164,7 +164,7 @@ spec:
             - name: LIBRARY_BACKEND
               value: "owned"
             - name: PUBLIC_ORIGIN
-              value: "http://uchiyomi.onodera.local"
+              value: "http://uchiyomi.onodera.lab"
             - name: FLARESOLVERR_URL
               value: "http://uchiyomi-flaresolverr:8191"
             - name: SUWAYOMI_URL
@@ -187,7 +187,7 @@ spec:
                   key: OAUTH_CLIENT_SECRET
                   name: oauth-secrets
             - name: OIDC_ISSUER
-              value: "http://authentik.onodera.local/application/o/uchiyomi/"
+              value: "http://authentik.onodera.lab/application/o/uchiyomi/"
             - name: OIDC_NAME
               value: "Authentik"
             - name: OIDC_ALLOW_SIGNUP

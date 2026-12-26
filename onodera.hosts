@@ -1,2 +1,2 @@
-100.64.227.1  argocd.onodera.local authentik.onodera.local immich.onodera.local uchiyomi.onodera.local garage.onodera.local garage-ui.onodera.local
-192.168.1.3   argocd.onodera.local authentik.onodera.local immich.onodera.local uchiyomi.onodera.local garage.onodera.local garage-ui.onodera.local
+100.64.227.1  argocd.onodera.lab authentik.onodera.lab immich.onodera.lab uchiyomi.onodera.lab garage.onodera.lab garage-ui.onodera.lab
+192.168.1.3   argocd.onodera.lab authentik.onodera.lab immich.onodera.lab uchiyomi.onodera.lab garage.onodera.lab garage-ui.onodera.lab

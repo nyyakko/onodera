@@ -57,7 +57,7 @@ immich:
       level: verbose
     oauth:
       enabled: true
-      issuerUrl: "http://authentik.onodera.local/application/o/immich/"
+      issuerUrl: "http://authentik.onodera.lab/application/o/immich/"
       allowInsecureRequests: true
       scope: "openid email profile"
       buttonText: "Login with Authentik"
@@ -106,7 +106,7 @@ server:
         # proxy-body-size is set to 0 to remove the body limit on file uploads
         nginx.ingress.kubernetes.io/proxy-body-size: "0"
       hosts:
-        - host: immich.onodera.local
+        - host: immich.onodera.lab
           paths:
             - path: "/"
               service:

@@ -1,5 +1,5 @@
 global:
-  domain: argocd.onodera.local
+  domain: argocd.onodera.lab
 
 dex:
   envFrom:
@@ -10,14 +10,14 @@ configs:
   params:
     "server.insecure": true
   cm:
-    url: http://argocd.onodera.local
+    url: http://argocd.onodera.lab
     dex.config: |
       connectors:
         - type: oidc
           id: authentik
           name: authentik
           config:
-            issuer: http://authentik.onodera.local/application/o/argocd/
+            issuer: http://authentik.onodera.lab/application/o/argocd/
             clientID: $OAUTH_CLIENT_ID
             clientSecret: $OAUTH_CLIENT_SECRET
             insecureEnableGroups: true
@@ -36,7 +36,7 @@ server:
   ingress:
     enabled: true
     ingressClassName: nginx
-    hostname: argocd.onodera.local
+    hostname: argocd.onodera.lab
     tls: false
     annotations:
       nginx.ingress.kubernetes.io/ssl-redirect: "false"

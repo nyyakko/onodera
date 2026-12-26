@@ -18,7 +18,7 @@ server:
     ingressClassName: nginx
     enabled: true
     hosts:
-      - authentik.onodera.local
+      - authentik.onodera.lab
 
 postgresql:
   enabled: true
