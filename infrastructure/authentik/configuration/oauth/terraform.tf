@@ -26,6 +26,13 @@ resource "authentik_property_mapping_source_oauth" "discord_guild_mapping" {
   })
 }
 
+resource "authentik_property_mapping_source_oauth" "discord_guild_mapping_2" {
+  name = "discord-guild-mapping-2"
+  expression = templatefile("expressions/discord_guild_mapping.py", {
+    guild_id = local.guild_id
+  })
+}
+
 resource "authentik_property_mapping_provider_scope" "user_group_mapping" {
   name       = "user-group-mapping"
   scope_name = "groups"

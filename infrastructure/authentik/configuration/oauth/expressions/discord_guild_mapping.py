@@ -16,6 +16,7 @@ else:
 
 groups = Group.objects.filter(attributes__discord_role_id__in=role_ids)
 avatar_url = None
+
 if info.get("avatar"):
     avatar_url = (
         f"https://cdn.discordapp.com/avatars/{info['id']}/{info['avatar']}.png?size=128"
