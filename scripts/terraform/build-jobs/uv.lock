@@ -1,0 +1,39 @@
+version = 1
+revision = 3
+requires-python = ">=3.12.0"
+
+[[package]]
+name = "build-jobs"
+version = "1.0.0"
+source = { editable = "." }
+dependencies = [
+    { name = "libgit" },
+    { name = "libgithub" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "libgit", editable = "../../libs/libgit" },
+    { name = "libgithub", editable = "../../libs/libgithub" },
+]
+
+[[package]]
+name = "libgit"
+version = "1.0.0"
+source = { editable = "../../libs/libgit" }
+
+[[package]]
+name = "libgithub"
+version = "1.0.0"
+source = { editable = "../../libs/libgithub" }
+dependencies = [
+    { name = "libjson" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "libjson", editable = "../../libs/libjson" }]
+
+[[package]]
+name = "libjson"
+version = "1.0.0"
+source = { editable = "../../libs/libjson" }
