@@ -1,0 +1,83 @@
+name: Terraform Plan
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  build_jobs:
+    runs-on: ubuntu-24.04
+
+    outputs:
+      jobs: ${{steps.jobs.outputs.job_list}}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v8.3.2
+        with:
+          python-version: '3.12'
+          enable-cache: true
+          cache-dependency-glob: |
+            scripts/libs/libgit/uv.lock
+            scripts/libs/libgithub/uv.lock
+            scripts/terraform/build-jobs/uv.lock
+
+      - name: Build Terraform Jobs
+        id: jobs
+        run: |
+          uv run --frozen --project ./scripts/terraform/build-jobs app --plan
+
+  terraform:
+    needs: build_jobs
+    if: ${{ needs.build_jobs.outputs.jobs != '[]' }}
+
+    runs-on: ubuntu-24.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJson(needs.build_jobs.outputs.jobs) }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install SOPS
+        env:
+          SOPS_VERSION: v3.13.3
+        run: |
+          curl -fsSL "https://github.com/getsops/sops/releases/download/${SOPS_VERSION}/sops-${SOPS_VERSION}.linux.amd64" -o sops
+          curl -fsSL "https://github.com/getsops/sops/releases/download/${SOPS_VERSION}/sops-${SOPS_VERSION}.checksums.txt" -o checksums.txt
+          grep "sops-${SOPS_VERSION}.linux.amd64$" checksums.txt | sed "s/sops-${SOPS_VERSION}.linux.amd64/sops/" | sha256sum -c -
+          chmod +x sops
+          sudo mv sops /usr/local/bin/sops
+          rm checksums.txt
+
+      - name: Connect to Tailnet
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT }}
+          audience: ${{ secrets.TS_OAUTH_AUDIENCE }}
+          tags: tag:ci-terraform
+
+      - uses: hashicorp/setup-terraform@v4
+
+      - name: Plan
+        run: |
+          source env.sh
+
+          echo "::add-mask::$AUTHENTIK_TOKEN"
+          echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          echo "::add-mask::$SOPS_AGE_KEY"
+
+          terraform -chdir="$(dirname ${{ matrix.job.unit }})" init
+          terraform -chdir="$(dirname ${{ matrix.job.unit }})" plan
+        env:
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
