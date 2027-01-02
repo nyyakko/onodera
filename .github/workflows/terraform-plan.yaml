@@ -5,8 +5,10 @@ on:
     types: [opened, synchronize, reopened]
 
 permissions:
-  id-token: write
   contents: read
+  id-token: write
+  issues: write
+  pull-requests: write
 
 jobs:
   build_jobs:
@@ -78,6 +80,27 @@ jobs:
           echo "::add-mask::$SOPS_AGE_KEY"
 
           terraform -chdir="$(dirname ${{ matrix.job.unit }})" init
-          terraform -chdir="$(dirname ${{ matrix.job.unit }})" plan
+          LOG_FILE="terraform-error.log"
+          if ! terraform -chdir="$(dirname ${{ matrix.job.unit }})" plan -no-color -out=tfplan 2> $LOG_FILE; then
+            echo "TERRAFORM_STDERR_LOG_FILE=${LOG_FILE}" >> "$GITHUB_ENV"
+          fi
+          PLAN_FILE="tfplan.json"
+          terraform -chdir="$(dirname ${{ matrix.job.unit }})" show -json tfplan > "$PLAN_FILE"
         env:
           SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v8.3.2
+        with:
+          python-version: '3.12'
+          enable-cache: true
+          cache-dependency-glob: |
+            scripts/libs/libgit/uv.lock
+            scripts/libs/libgithub/uv.lock
+            scripts/terraform/build-jobs/uv.lock
+
+      - name: Show Changes
+        run: |
+          uv run --frozen --project ./scripts/terraform/show-changes app --plan-file tfplan.json --unit ${{ matrix.job.unit }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
