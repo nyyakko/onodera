@@ -73,7 +73,7 @@ address=/onodera.lab/<TS_RELAY_IP>
 And finally, you shold append the following to your `/etc/hosts` file:
 
 ```conf
-<TARGET_IP> argocd.onodera.lab authentik.onodera.lab immich.onodera.lab
+<TARGET_IP> <app>.onodera.lab
 ```
 
 Then apply the config for both services (Apache and dnsmasq) and you should be able to access the homelab from the relay.
