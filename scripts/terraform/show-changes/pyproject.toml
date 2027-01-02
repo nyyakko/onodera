@@ -1,0 +1,28 @@
+[project]
+name = "show-changes"
+version = "1.0.0"
+requires-python = ">=3.12.0"
+dependencies = [
+    "libgit",
+    "libgithub",
+    "libmarkdown",
+    "libjson",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+app = "app:main"
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "app"
+module-root = "src"
+
+[tool.uv.sources]
+libgit = { path = "../../libs/libgit", editable = true }
+libgithub = { path = "../../libs/libgithub", editable = true }
+libjson = { path = "../../libs/libjson", editable = true }
+libmarkdown = { path = "../../libs/libmarkdown", editable = true }
