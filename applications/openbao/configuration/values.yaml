@@ -1,0 +1,97 @@
+global:
+  tlsDisable: true
+
+server:
+  extraSecretEnvironmentVars:
+    - envName: OIDC_CLIENT_SECRET
+      secretName: oauth-secrets
+      secretKey: OAUTH_CLIENT_SECRET
+    - envName: OIDC_CLIENT_ID
+      secretName: oauth-secrets
+      secretKey: OAUTH_CLIENT_ID
+
+  dataStorage:
+    enabled: true
+    size: 5Gi
+
+  volumes:
+    - name: openbao-seal
+      secret:
+        secretName: openbao-seal
+
+  volumeMounts:
+    - name: openbao-seal
+      mountPath: /openbao/seal
+      readOnly: true
+
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    pathType: Prefix
+    activeService: true
+    hosts:
+      - host: openbao.onodera.lab
+        paths:
+          - path: /
+            pathType: Prefix
+
+  standalone:
+    enabled: true
+    config: |
+      ui = true
+
+      listener "tcp" {
+        tls_disable = 1
+        address = "[::]:8200"
+        cluster_address = "[::]:8201"
+      }
+
+      storage "pebbledb" {
+        path = "/openbao/data/pebbledb"
+      }
+
+      seal "static" {
+        current_key_id = "onodera"
+        current_key    = "file:///openbao/seal/unseal.key"
+      }
+
+      initialize "oidc" {
+        request "enable-oidc" {
+          operation = "create"
+          path = "sys/auth/oidc"
+          data = {
+            type = "oidc"
+          }
+        }
+
+        request "configure-oidc" {
+          operation = "update"
+          path = "auth/oidc/config"
+          data = {
+            oidc_discovery_url = "http://authentik.onodera.lab/application/o/openbao/"
+            oidc_client_id     = "OIDC_CLIENT_ID"
+            oidc_client_secret = {
+              eval_source     = "env"
+              eval_type       = "string"
+              env_var         = "OIDC_CLIENT_SECRET"
+              require_present = true
+            }
+            default_role = "default"
+          }
+        }
+
+        request "create-role" {
+          operation = "update"
+          path = "auth/oidc/role/default"
+          data = {
+            role_type             = "oidc"
+            user_claim            = "preferred_username"
+            oidc_scopes           = ["openid", "profile", "email", "groups"]
+            policies              = ["default"]
+            allowed_redirect_uris = [
+              "http://openbao.onodera.lab/ui/vault/auth/oidc/oidc/callback",
+              "http://localhost:8250/oidc/callback"
+            ]
+          }
+        }
+      }

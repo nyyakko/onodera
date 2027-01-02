@@ -24,3 +24,9 @@ applications:
     base: http://garage-ui.onodera.lab
     allowed_redirect_paths:
       - /auth/oidc/callback
+  - name: OpenBao
+    slug: openbao
+    namespace: openbao
+    base: http://openbao.onodera.lab
+    allowed_redirect_paths:
+      - /auth/oidc/oidc/callback
