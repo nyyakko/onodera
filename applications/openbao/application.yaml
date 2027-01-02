@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   sources:
-    - repoURL: openbao.github.io/openbao-helm
+    - repoURL: https://openbao.github.io/openbao-helm
       chart: openbao
       targetRevision: "0.30.9"
       helm:
